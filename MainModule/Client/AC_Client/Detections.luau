@@ -2,13 +2,13 @@
 
 --// locals
 --// Services
-local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
-local StarterGui = game:GetService("StarterGui")
+const Players = game:GetService("Players")
+const RunService = game:GetService("RunService")
+const StarterGui = game:GetService("StarterGui")
 
 --// Player
-local Plr = Players.LocalPlayer
-local PlayerGui = Plr:WaitForChild("PlayerGui")
+const Plr = Players.LocalPlayer
+const PlayerGui = Plr:WaitForChild("PlayerGui")
 
 --// Client Framework
 return function (Client)

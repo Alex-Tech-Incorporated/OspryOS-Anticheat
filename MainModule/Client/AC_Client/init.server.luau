@@ -20,26 +20,14 @@
 
 --// locals
 --// Services
-local RS = game:GetService("ReplicatedStorage")
-local Players = game:GetService("Players")
+const RS = game:GetService("ReplicatedStorage")
+const Players = game:GetService("Players")
 
 --// ReplicatedStorage
-local RemotesModule = RS:WaitForChild("OspryAC_Remotes")
+const RemotesModule = RS:WaitForChild("OspryAC_Remotes")
 
 --// Remotes
-local Remotes = require(RemotesModule)
-
---// Mappings
---[[
-local Mappings = {
-	--// Client Inbound / Outbound
-	OspryAC = Remotes("OspryAC"),
-	Actions = Remotes("Actions"),
-
-	--// Client Data
-	Get = Remotes("Get"),
-}
-]]
+const Remotes = require(RemotesModule)
 
 --// Client Table
 local Client = {
@@ -71,7 +59,6 @@ local Client = {
 		Reg = {},
 		Debug = {},
 	},
-	-- Mappings = Mappings,
 	Loaded = false,
 }
 
@@ -81,10 +68,9 @@ Client.calls = require(script:WaitForChild("calls"))(Client)
 task.spawn(function() Client.Gui = require(script:WaitForChild("Gui"))(Client) end) -- Made this Thread so it does not yield Detections and Calls :P
 
 --// Loading Order for Modules
-Client.ModuleLoad_Order = {
+Client.ModuleLoad_Order = table.freeze({
 	Client.Detections,
-	-- Client.Gui -- Not really needed.
-}
+})
 
 --// Prints
 function Client:debug(...)
@@ -98,6 +84,12 @@ function Client:log(Prefix : string, ...)
 	table.insert(
 		Client.Logs.Reg,
 		select(2, pcall(table.concat, {`[{Prefix}]: ` or "", ...}))
+	)
+end
+function Client:logwarn(Prefix : string, ...)
+	table.insert(
+		Client.Logs.Reg,
+		select(2, pcall(table.concat, {`[{Prefix}] WARNING: ` or "WARNING: ", ...}))
 	)
 end
 
