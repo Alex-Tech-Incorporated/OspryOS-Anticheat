@@ -119,6 +119,7 @@ return function (OspryAC)
 			local Fields = {
 				{ name = "Reason", value = Reason, inline = false },
 				{ name = "Moderator Message", value = ModMessage, inline = false },
+				{ name = "Device Trust Level", value = `{Plr.DeviceTrustLevel.Name} ({Plr.DeviceTrustLevel.Value})`, inline = false },
 				{ name = "Game", value = GameName, inline = false },
 			}
 			
@@ -137,6 +138,7 @@ return function (OspryAC)
 			local Fields = {
 				{ name = "Reason", value = Reason, inline = false },
 				{ name = "Moderator Message", value = ModMessage, inline = false },
+				{ name = "Device Trust Level", value = `{Plr.DeviceTrustLevel.Name} ({Plr.DeviceTrustLevel.Value})`, inline = false },
 				{ name = "Game", value = GameName, inline = false },
 			}
 			
@@ -155,6 +157,7 @@ return function (OspryAC)
 			local Fields = {
 				{ name = "Reason", value = Reason, inline = false },
 				{ name = "Moderator Message", value = ModMessage, inline = false },
+				{ name = "Device Trust Level", value = `{Plr.DeviceTrustLevel.Name} ({Plr.DeviceTrustLevel.Value})`, inline = false },
 				{ name = "Game", value = GameName, inline = false },
 			}
 			
