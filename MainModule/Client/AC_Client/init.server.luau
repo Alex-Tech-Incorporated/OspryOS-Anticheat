@@ -24,10 +24,7 @@ const RS = game:GetService("ReplicatedStorage")
 const Players = game:GetService("Players")
 
 --// ReplicatedStorage
-const RemotesModule = RS:WaitForChild("OspryAC_Remotes")
-
---// Remotes
-const Remotes = require(RemotesModule)
+const Remotes = require(RS:WaitForChild("OspryAC_Remotes"))
 
 --// Client Table
 local Client = {
