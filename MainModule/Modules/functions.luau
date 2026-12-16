@@ -89,6 +89,7 @@ return function (OspryAC)
 						if v > maxping then maxping = v end
 						avgping += v
 					end
+					
 					if #entries > 0 then
 						avgping /= #entries
 					end
@@ -196,13 +197,36 @@ return function (OspryAC)
 			
 			--// Check Group Rank in Whitelisted Groups
 			for groupID, minRank in pairs(WhitelistConfig.Groups) do
-				if typeof(groupID) == "number" then
-					if Plr:GetRankInGroupAsync(groupID) >= minRank then
-						return true
+				--// Get Roles
+				local success, result = pcall(function()
+					return GroupService:GetRolesInGroupAsync(Plr.UserId, groupID)
+				end)
+				print(result)
+				
+				--// Check response
+				if success and result then
+					if result.IsMember then
+						--// Group Roles
+						local Roles = result.Roles
+						local Ranks = {}
+						
+						--// Search for Highest Rank
+						for _, Role in  Roles do
+							Ranks[Role.Rank] = Role.Name
+						end
+						OspryAC:debug(Ranks)
+						
+						--// Final result
+						-- Pretty sure there is an easier way to do this, but this is temporary code anyways.
+						-- As long as it works, I'll be happy -Alex
+						local Highest = table.maxn(Ranks)
+						
+						--// Check rank
+						if Highest >= minRank then return true end
 					end
-					
 				else
-					OspryAC:warn(`groupID is not a number! Got: {groupID}`)
+					--// Log
+					OspryAC:warn(`Failed to check Group Roles for {Plr.Name} in Group {groupID}`)
 				end
 			end
 			
@@ -252,13 +276,17 @@ return function (OspryAC)
 			
 			local showReason = table.find(Config.Behavior.AlwaysShowReason, Detection) and true or Config.Behavior.ShowKickReason
 			
+			--// Debug stuff
 			OspryAC:debug(
 				`Got punish request for {Plr.Name}`
 				..`\nDetection: {Detection}`
 				..`\nReason shown to User: {showReason}`
 				..`\nType: {Type}`
 			)
-			if isWhitelisted then return end
+			if isWhitelisted then
+				OspryAC:debug(`{Plr.Name} is whitelisted, player will not be punished.`)
+				return
+			end
 			
 			--// Check Punishment Type
 			if Type == "kick" then
